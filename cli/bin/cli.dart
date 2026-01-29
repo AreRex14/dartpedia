@@ -1,60 +1,63 @@
 import 'dart:io';
 import 'package:http/http.dart' as http;
+import 'package:command_runner/command_runner.dart';
 
 const version = '0.0.1';
 
-void main(List<String> arguments) {
-  if (arguments.isEmpty || arguments.first == 'help') {
-    printUsage();
-  } else if (arguments.first == 'version') {
-    print('Dartpedia CLI version $version');
-  } else if (arguments.first == 'wikipedia' || arguments.first == 'search') {
-    final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
-    searchWikipedia(inputArgs);
-  } else {
-    printUsage();
-  }
+void main(List<String> arguments) async {
+  // if (arguments.isEmpty || arguments.first == 'help') {
+  //   printUsage();
+  // } else if (arguments.first == 'version') {
+  //   print('Dartpedia CLI version $version');
+  // } else if (arguments.first == 'wikipedia' || arguments.first == 'search') {
+  //   final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
+  //   searchWikipedia(inputArgs);
+  // } else {
+  //   printUsage();
+  // }
+  var runner = CommandRunner();
+  await runner.run(arguments);
 }
 
-void printUsage() {
-  print(
-    "The following commands are valid: 'help', 'version', 'search <ARTICLE-TITLE>'",
-  );
-}
+// void printUsage() {
+//   print(
+//     "The following commands are valid: 'help', 'version', 'search <ARTICLE-TITLE>'",
+//   );
+// }
 
-void searchWikipedia(List<String>? arguments) async {
-  late String? articleTitle;
-  if (arguments == null || arguments.isEmpty) {
-    print('Please provide an article title to search for.');
+// void searchWikipedia(List<String>? arguments) async {
+//   late String? articleTitle;
+//   if (arguments == null || arguments.isEmpty) {
+//     print('Please provide an article title to search for.');
 
-    final inputFromStdin = stdin.readLineSync();
-    if (inputFromStdin == null || inputFromStdin.isEmpty) {
-      print('No article title provided. Exiting.');
-      return;
-    }
+//     final inputFromStdin = stdin.readLineSync();
+//     if (inputFromStdin == null || inputFromStdin.isEmpty) {
+//       print('No article title provided. Exiting.');
+//       return;
+//     }
 
-    articleTitle = inputFromStdin;
-  } else {
-    articleTitle = arguments.join(' ');
-  }
+//     articleTitle = inputFromStdin;
+//   } else {
+//     articleTitle = arguments.join(' ');
+//   }
 
-  print('Looking up articles about "$articleTitle"...');
+//   print('Looking up articles about "$articleTitle"...');
 
-  var articleContent = await getWikipediaArticle(articleTitle);
-  print(articleContent);
-}
+//   var articleContent = await getWikipediaArticle(articleTitle);
+//   print(articleContent);
+// }
 
-Future<String> getWikipediaArticle(String articleTitle) async {
-  final client = http.Client();
-  final url = Uri.https(
-    'en.wikipedia.org',
-    '/api/rest_v1/page/summary/$articleTitle',
-  );
-  final response = await client.get(url);
+// Future<String> getWikipediaArticle(String articleTitle) async {
+//   final client = http.Client();
+//   final url = Uri.https(
+//     'en.wikipedia.org',
+//     '/api/rest_v1/page/summary/$articleTitle',
+//   );
+//   final response = await client.get(url);
 
-  if (response.statusCode == 200) {
-    return response.body;
-  } else {
-    return 'Error: failed to fetch article "$articleTitle". Status code: ${response.statusCode}';
-  }
-}
+//   if (response.statusCode == 200) {
+//     return response.body;
+//   } else {
+//     return 'Error: failed to fetch article "$articleTitle". Status code: ${response.statusCode}';
+//   }
+// }
