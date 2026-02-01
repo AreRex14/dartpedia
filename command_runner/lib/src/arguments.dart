@@ -56,7 +56,7 @@ abstract class Command extends Argument {
 
   String get description;
 
-  bool get requiresArguments => false;
+  bool get requiresArgument => false;
 
   late CommandRunner runner;
 
