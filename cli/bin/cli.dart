@@ -6,6 +6,9 @@ void main(List<String> arguments) {
   // var runner = CommandRunner()..addCommand(HelpCommand());
   // runner.run(arguments);
   var commandRunner = CommandRunner(
+    onOutput: (String output) async {
+      await write(output);
+    },
     onError: (Object error) {
       if (error is Error) {
         throw error;
