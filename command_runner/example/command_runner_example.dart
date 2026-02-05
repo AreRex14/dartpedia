@@ -28,9 +28,6 @@ class PrettyEcho extends Command {
   String? get valueHelp => 'STRING';
 
   @override
-  Object? get defaultValue => null;
-
-  @override
   FutureOr<String> run(ArgResults arg) {
     if (arg.commandArg == null) {
       throw ArgumentException(

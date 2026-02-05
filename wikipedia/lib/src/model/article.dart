@@ -18,9 +18,10 @@ class Article {
     };
   }
 
-  Map<String, Object?> toJson() {
-    return {'title': title, 'extract': extract};
-  }
+  Map<String, Object?> toJson() => <String, Object?>{
+    'title': title,
+    'extract': extract,
+  };
 
   @override
   String toString() {

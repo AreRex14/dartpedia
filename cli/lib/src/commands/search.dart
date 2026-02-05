@@ -26,9 +26,6 @@ class SearchCommand extends Command {
   String get valueHelp => 'STRING';
 
   @override
-  Object? get defaultValue => null;
-
-  @override
   String get help =>
       'Prints a list of Wikipedia articles matching the given term.';
 

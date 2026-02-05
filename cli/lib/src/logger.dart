@@ -12,6 +12,7 @@ Logger initFileLogger(String name) {
   // Normalize the path to ensure compatibility with Windows
   final projectDir = Directory.current.path;
   // Create logs directory if it doesn't exist
+  // compatibility with Windows
   final logDir = Directory('$projectDir${Platform.pathSeparator}logs');
   if (!logDir.existsSync()) logDir.createSync();
 

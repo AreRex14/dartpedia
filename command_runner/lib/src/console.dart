@@ -59,6 +59,8 @@ enum ConsoleColor {
   /// See: https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit
   String get enableForeground => '$ansiEscapeLiteral[38;2;$r;$g;${b}m';
 
+  String get enableBackground => '$ansiEscapeLiteral[48;2;$r;$g;${b}m';
+
   /// Reset text and background color to terminal defaults
   static String get reset => '$ansiEscapeLiteral[0m';
 
@@ -69,7 +71,6 @@ enum ConsoleColor {
 
   /// Sets background color and then resets the color change
   String applyBackground(String text) {
-    final String enableBackground = '$ansiEscapeLiteral[48;2;$r;$g;${b}m';
     return '$enableBackground$text${ConsoleColor.reset}';
   }
 }

@@ -62,7 +62,28 @@ class Summary {
           url: url,
           description: description,
         ),
-      _ => throw ArgumentError('Invalid JSON format for Summary'),
+      {
+        'titles': final Map<String, Object?> titles,
+        'pageid': final int pageid,
+        'extract': final String extract,
+        'extract_html': final String extractHtml,
+        'lang': final String lang,
+        'dir': final String dir,
+        'content_urls': {
+          'desktop': {'page': final String url},
+          'mobile': {'page': String _},
+        },
+      } =>
+        Summary(
+          titles: TitleSet.fromJson(titles),
+          pageid: pageid,
+          extract: extract,
+          extractHtml: extractHtml,
+          lang: lang,
+          dir: dir,
+          url: url,
+        ),
+      _ => throw FormatException('Could not deserialize Summary, json=$json'),
     };
   }
 

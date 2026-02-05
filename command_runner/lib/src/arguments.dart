@@ -61,6 +61,12 @@ abstract class Command extends Argument {
   late CommandRunner runner;
 
   @override
+  String? help;
+
+  @override
+  String? defaultValue;
+
+  @override
   String? valueHelp;
 
   final List<Option> _options = [];

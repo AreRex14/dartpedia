@@ -4,6 +4,16 @@ import 'arguments.dart';
 import 'console.dart';
 import 'exceptions.dart';
 
+// Prints program and argument usage.
+//
+// When given a command as an argument, it prints the usage of
+// that command only, including its options and other details.
+// When the flag 'verbose' is set, it prints options and details for all commands.
+//
+// This command isn't automatically added to CommandRunner instances.
+// Packages users should add it themselves with [CommandRunner.addCommand],
+// or create their own command that prints usage.
+
 class HelpCommand extends Command {
   HelpCommand() {
     addFlag(
@@ -29,16 +39,7 @@ class HelpCommand extends Command {
   String? get help => 'Use this command to get help on other commands.';
 
   @override
-  Object? get defaultValue => null;
-
-  @override
   FutureOr<Object?> run(ArgResults args) async {
-    // var usage = runner.usage;
-    // for (var command in runner.commands) {
-    //   usage += '\n ${command.usage}';
-    // }
-
-    // return usage;
     final buffer = StringBuffer();
     buffer.writeln(runner.usage.titleText);
 
@@ -54,9 +55,9 @@ class HelpCommand extends Command {
       var (:option, :input) = args.getOption('command');
 
       var cmd = runner.commands.firstWhere(
-        (command) => command.name == option.name,
+        (command) => command.name == input,
         orElse: () => throw ArgumentException(
-          'Command "${args.commandArg}" not found.',
+          'Input "${args.commandArg}" is not a known command.',
           name,
         ),
       );
